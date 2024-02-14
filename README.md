@@ -43,3 +43,17 @@ Webコンテンツの伝送に用いられるHTTPで、クライアントから�
 - 500:Internal Server Error、何らかのサーバ内で起きたエラー  
 [Reference13](https://digital-marketing.jp/seo/http-status-code/#HTTP)  
 [Reference14](https://www.itmanage.co.jp/column/http-www-request-response-statuscode/)
+
+## レスポンスヘッダとは
+サーバからクライアントへの応答であるHTTPレスポンスの前半にある制御情報を記した領域のこと。レスポンスは1行目がスタートライン、続く前半部分が制御情報を記したヘッダ部、後半部分が伝送するデータ本体であるボディ部となっている。レスポンスヘッダ部はリクエストヘッダ部と同様に「フィールド名：値」という簡潔な書式になっており、レスポンスのみで用いるフィールドの他に、リクエストと共通の一般ヘッダやエンティティヘッダ(ボディ部のコンテンツについての情報)もある。HTMLファイルなどクライアントへ送信するファイルの本体などはボディ部に搭載される。  
+[Reference15](https://e-words.jp/w/HTTP%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B9%E3%83%98%E3%83%83%E3%83%80.html)
+
+## レスポンスボディとは
+リクエストに対するサーバ応答内容の本文であり、リクエストされたURLに対するHTMLや画像などのデータが記載される。  
+[Reference16](https://wa3.i-3-i.info/word1848.html)  
+[Reference17](https://qiita.com/gunso/items/94c1ce1e53c282bc8d2f)  
+[Reference18](https://zenn.dev/oreo2990/articles/145437fa43a001)
+
+## JSONとは
+JSONとはJavaScript Object Notationの略でJavaScriptというプログラミング言語におけるオブジェクトの書き方を参考に作られたデータフォーマット(データの記述形式)のこと。JSON以外の代表的なデータフォーマットとして、CSVやXMLといったものがあるが、それらと比較すると、読み書きがしやすく、処理が重くなりづらい、という点が優れている。  
+[Reference19](https://datamix.co.jp/media/datascience/introduction-to-json/#box1)
