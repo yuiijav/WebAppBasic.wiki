@@ -1,6 +1,7 @@
 # Webアプリケーションの基礎知識
 ## URLとは
-「Uniform resource locator」の略で、インターネット上の情報資源の場所とその属性を指定する記述方式。簡単にいうと、インターネット上の住所だと考えるとわかりやすい。情報資源の種類やアクセス方法、情報を提供するウェブサーバーの識別名、ファイルの所在を指定するパス名などで構成される。  
+「Uniform resource locator」の略で、インターネット上の情報資源の場所とその属性を指定する記述方式。簡単にいうと、インターネット上の住所だと考えるとわかりやすい。URLは大きく3つから構成され、通信をする際のルール(プロトコル)を示す部分、情報を提供するウェブサーバーの識別名、リソース(データやファイル)の所在を指定するパス名などで構成される。  
+![image](https://github.com/yuiijav/WebAppBasic/assets/157468063/08767c21-0ccb-4a1a-a557-d5c59f7d93eb)  
 [Reference1](https://www.weblio.jp/content/Uniform+Resource+Locator)  
 [Reference2](https://ds-b.jp/media/what-is-url/)  
 [Reference3](https://diveintocode.jp/blogs/Technology/depUrlHttpMethod#:~:text=HTTP%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E3%81%AF%E3%80%81%E5%AF%BE%E8%B1%A1%E3%81%A8,%E3%81%AE2%E7%A8%AE%E9%A1%9E%E3%81%A7%E3%81%82%E3%82%8B%E3%80%82)
@@ -22,25 +23,27 @@ URLのパスの一部に埋め込まれる変数のような値のこと。ま�
 
 ## HTTPメソッドとは
 Webでは、クライアントコンピュータのブラウザから送信されるHTTPリクエストに従ってサーバの処理が行われるが、そのリクエストのために使われるものがHTTPメソッドと呼ばれるもので、HTTPリクエストを受け取ったサーバはHTTPメソッドが指示されることで、クライアントから何を求められているかがわかるようになっている。以上のために、HTTPメソッドには以下のようなメソッドが用意されており、各意味について記述する。  
-- GET:リソース情報を取得する
-- POST:新しいリソース情報を送り込む
-- PUT:リソース情報を新しい情報で置き換える
-- PATCH:リソース情報の一部を新しい情報で置き換える
-- DELETE:リソース情報を削除する  
+- GET : リソース情報を取得する
+- POST : 新しいリソース情報を送り込む
+- PUT : リソース情報を新しい情報で置き換える
+- PATCH : リソース情報の一部を新しい情報で置き換える
+- DELETE : リソース情報を削除する  
+
 [Reference10](https://diveintocode.jp/blogs/Technology/depUrlHttpMethod#:~:text=HTTP%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E3%81%AF%E3%80%81%E5%AF%BE%E8%B1%A1%E3%81%A8,%E3%81%AE2%E7%A8%AE%E9%A1%9E%E3%81%A7%E3%81%82%E3%82%8B%E3%80%82)
 
 ## リクエストヘッダとは
 Webコンテンツの伝送に用いられるHTTPで、クライアントからサーバへの要求であるHTTPリクエストの前半にある制御情報(ブラウザからサーバに伝えたい情報のこと)を記した領域のこと。リクエストヘッダ内は「フィールド名：値」という簡潔な書式になっており、主なフィールドとしては、「Host」(送信先のドメイン名とポート番号)、「Referer」(参照元ページのURL)、「User-Agent」(クライアントソフトの識別名)、「Cookie」(ブラウザ側に保存されたサイトデータ)、「Authorization」(認証データ)、「Accept」(受信可能なデータのMIMEタイプ)、「If-Modified-Since」(指定した日付以降に更新されていたらデータの送信を要求)などがある。  
-[Reference11](https://e-words.jp/w/HTTP%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%E3%83%98%E3%83%83%E3%83%80.html#:~:text=HTTP%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%E3%83%98%E3%83%83%E3%83%80%EF%BC%88HTTP%20request,%E3%81%AE%E8%A9%B3%E7%B4%B0%E3%82%92%E8%A8%98%E8%BF%B0%E3%81%99%E3%82%8B%E3%80%82)
+[Reference11](https://e-words.jp/w/HTTP%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%E3%83%98%E3%83%83%E3%83%80.html#:~:text=HTTP%E3%83%AA%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88%E3%83%98%E3%83%83%E3%83%80%EF%BC%88HTTP%20request,%E3%81%AE%E8%A9%B3%E7%B4%B0%E3%82%92%E8%A8%98%E8%BF%B0%E3%81%99%E3%82%8B%E3%80%82)  
 [Reference12](https://wa3.i-3-i.info/word1844.html)
 
 ## HTTPステータスコードとは
 ブラウザから送られるリクエストに対し、サーバから返信されるレスポンス内容を表す3ケタの数字のこと。例えば、下記のようなものがある。  
-- 200:Created、リクエストが成功してリソースの作成が完了
-- 201:Created、リクエストが成功してリソースの作成が完了
-- 400:Bad Request、一般的なクライアントエラー(定義していないメソッドを使用され、リクエストが理解できず、不正扱いとなる)
-- 404:Not Found、Webページが見つからない
-- 500:Internal Server Error、何らかのサーバ内で起きたエラー  
+- 200 : Created、リクエストが成功してリソースの作成が完了
+- 201 : Created、リクエストが成功してリソースの作成が完了
+- 400 : Bad Request、一般的なクライアントエラー(定義していないメソッドを使用され、リクエストが理解できず、不正扱いとなる)
+- 404 : Not Found、Webページが見つからない
+- 500 : Internal Server Error、何らかのサーバ内で起きたエラー  
+
 [Reference13](https://digital-marketing.jp/seo/http-status-code/#HTTP)  
 [Reference14](https://www.itmanage.co.jp/column/http-www-request-response-statuscode/)
 
@@ -55,5 +58,11 @@ Webコンテンツの伝送に用いられるHTTPで、クライアントから�
 [Reference18](https://zenn.dev/oreo2990/articles/145437fa43a001)
 
 ## JSONとは
-JSONとはJavaScript Object Notationの略でJavaScriptというプログラミング言語におけるオブジェクトの書き方を参考に作られたデータフォーマット(データの記述形式)のこと。JSON以外の代表的なデータフォーマットとして、CSVやXMLといったものがあるが、それらと比較すると、読み書きがしやすく、処理が重くなりづらい、という点が優れている。  
+JSONとはJavaScript Object Notationの略でJavaScriptというプログラミング言語におけるオブジェクトの書き方を参考に作られたデータフォーマット(データの記述形式)のこと。JSON以外の代表的なデータフォーマットとして、CSVやXMLといったものがあるが、それらと比較すると、読み書きがしやすく、処理が重くなりづらい、という点が優れている。以下のコードは生徒の名前と科目の点数を含んだデータ内容をJSON形式で表したものである。  
+```
+{
+  {"Name" : "Ito", "English" : 70, "Math" : 80},
+  {"Name" : "Suzuki", "English" : 90, "Math" : 60}
+}
+```  
 [Reference19](https://datamix.co.jp/media/datascience/introduction-to-json/#box1)
